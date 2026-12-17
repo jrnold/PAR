@@ -16,3 +16,6 @@ results/**/*.parquet
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+
+# Scratch copies of the .WQ! sheets for `just quattro`
+quattro-pro-4/work/
