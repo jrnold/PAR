@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it as below.
+title: "Personnel Attrition Rates in Historical Land Combat Operations"
+type: dataset
+authors:
+  - family-names: Arnold
+    given-names: Jeffrey B.
+doi: 10.5281/zenodo.23927049
+repository-code: https://github.com/jrnold/PAR
+license: PDDL-1.0
+keywords:
+  - attrition
+  - casualties
+  - military history
+  - operations research
+abstract: >-
+  Tidy tables from the Personnel Attrition Rates (PAR) data diskettes, compiled by Robert L. Helmbold
+  at the US Army Concepts Analysis Agency in 1993 and 1994. They cover personnel strengths and
+  casualties in battles and operations from 280 BC to 1982, in 36 tables from 28 source files, plus a
+  sources table describing those files. The data is a Frictionless data package.
+references:
+  - type: data
+    title: "PAR Datadisk (Personnel Attrition Rates in Historical Land Combat Operations) (Revised) Version 2.1"
+    authors:
+      - family-names: Helmbold
+        given-names: Robert L.
+    institution:
+      name: U.S. Army Concepts Analysis Agency
+    number: DTIC ADM000368
+    year: 1994
+  - type: report
+    title: "A Catalog of Attrition and Casualty Data Bases on Diskettes Usable with Personal Computers"
+    authors:
+      - family-names: Helmbold
+        given-names: Robert L.
+    institution:
+      name: U.S. Army Concepts Analysis Agency
+    number: CAA-RP-93-4
+    year: 1993
+    notes: DTIC ADA279069
