@@ -17,5 +17,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Scratch copies of the .WQ! sheets for `just quattro`
+# Scratch copies of the .WQ! sheets for `just quattro`, and the native Quattro Pro install from
+# quattro-pro-4/setup.sh (copyrighted; never commit it)
 quattro-pro-4/work/
+quattro-pro-4/emu/

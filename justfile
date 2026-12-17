@@ -47,3 +47,20 @@ quattro sheet="":
     echo "Sheets in $work (C:\\WORK). VNC password: $pass. Stop with: docker rm -f qp4-gui"
     # noVNC reads the password from the URL, so the page connects without asking.
     open "http://localhost:6080/vnc.html?autoconnect=1&resize=scale&password=$pass"
+
+# Installs it on first use (brew install curl sevenzip dosbox-x); see quattro-pro-4/native.sh for screenshots.
+# Open Quattro Pro 4 in a native DOSBox-X window, without Docker, e.g. `just quattro-native LIVRMORE.WQ!`
+quattro-native sheet="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    # Quattro Pro writes backups next to what it opens, so give it copies, never data/raw.
+    work=quattro-pro-4/work
+    mkdir -p "$work"
+    n=0
+    while IFS= read -r f; do
+        [ -e "$work/$(basename "$f")" ] || cp "$f" "$work/"
+        n=$((n + 1))
+    done < <(find data/raw -iname '*.wq!')
+    [ "$n" -gt 0 ] || echo "warning: no .WQ! files in data/raw; run: dvc pull data/raw/dtic-adm000368.dvc" >&2
+    echo "Sheets in $work (C:\\WORK). Quit Quattro Pro with /fx (File Exit) to close the window."
+    quattro-pro-4/native.sh {{ if sheet == "" { "" } else { quote(sheet) } }}
