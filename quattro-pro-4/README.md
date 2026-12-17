@@ -1,10 +1,16 @@
-# Quattro Pro 4 in Docker
+# Quattro Pro 4 in DOSBox-X
 
-Borland Quattro Pro 4.0 for DOS, running under DOSBox-X in a Docker image. Use it to open the
-`.WQ!` spreadsheets from the PAR diskettes, for example to export a sheet that `sqz` can't read.
+Borland Quattro Pro 4.0 for DOS, running under DOSBox-X, either in a Docker image or in a native
+macOS window. Use it to open the `.WQ!` spreadsheets from the PAR diskettes, for example to export a
+sheet that `sqz` can't read.
 
-The image downloads Quattro Pro from WinWorld while it builds, so it contains copyrighted
-software. Keep it local and never push it to a public registry.
+Both ways download Quattro Pro from WinWorld, so the image and `quattro-pro-4/emu/` contain
+copyrighted software. Keep them local: never push the image to a public registry or commit `emu/`.
+
+  | Way               | Start with                         | Use it for                                                           |
+  | ----------------- | ---------------------------------- | -------------------------------------------------------------------- |
+  | [Native](#native) | `just quattro-native LIVRMORE.WQ!` | macOS; screenshots of sheets with WYSIWYG fonts.                     |
+  | [Docker](#build)  | `just quattro LIVRMORE.WQ!`        | Any host with Docker; headless runs. Sheets with WYSIWYG fonts hang. |
 
 ## Build
 
@@ -40,6 +46,31 @@ docker run --rm -e KEYS='{w5}/fr{enter}' -e SHOT_AT='8' -v "$PWD/sheets:/work" q
 
 The screenshots land in the mounted folder as `shot-<seconds>.png`.
 
+## Native
+
+On macOS, `native.sh` runs Quattro Pro in a native DOSBox-X window, without Docker:
+
+```sh
+brew install curl sevenzip dosbox-x
+just quattro-native 'LIVRMORE.WQ!'    # copies every sheet in data/raw into work/, then opens one
+```
+
+The first run installs Quattro Pro into `quattro-pro-4/emu/` with `setup.sh`, which takes a few
+minutes and opens the installer in a window. Later runs start in seconds. Quit with `/fx` (File
+Exit).
+
+Use it for screenshots. In the container, Quattro Pro hangs at "Now building font" when it opens a
+sheet with WYSIWYG fonts, such as LIVRMORE or CRETE, so its screenshots of those sheets are blank.
+The native window builds the fonts:
+
+```sh
+quattro-pro-4/native.sh -o livermore.png -w 32 -k '{w22}{f5}E18{enter}' 'data/raw/dtic-adm000368/LIVRMORE.WQ!'
+```
+
+`-o` saves a screenshot of the window and quits, `-w` is the seconds to wait before it, and `-k` is
+keystrokes to type first, in the `mk.py` syntax (here, go to cell `E18`). The terminal needs Screen
+Recording permission for `screencapture`.
+
 ## Files
 
 The host folder you mount at `/work` appears in DOS as `C:\WORK`, and the program starts there.
@@ -66,3 +97,4 @@ Each argument after the image name is one DOS command, run from `C:\QPRO`. The d
   | `setup.sh`      | Downloads, verifies and installs Quattro Pro under DOSBox-X. Embeds the 213-byte `KEYS.COM` keystroke feeder as base64. |
   | `entrypoint.sh` | Writes the DOSBox-X config, starts the display, and runs the commands.                                                  |
   | `mk.py`         | Builds the `KEYS.DAT` file that `KEYS.COM` types into the session.                                                      |
+  | `native.sh`     | Runs Quattro Pro in a native macOS DOSBox-X window, installing it with `setup.sh` first; can save a screenshot.         |
